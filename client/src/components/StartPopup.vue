@@ -38,7 +38,7 @@ export default {
   },
   data() {
     return {
-      avatarCount: Array(24).fill().map((_, index) => 1 + index),
+      avatarCount: Array.from({ length: 24 }, (_, index) => 1 + index),
       selectAvatarId: 1,
       uuid: `${Math.floor(new Date().getTime())}-${Math.floor(Math.random() * 100000)}`,
       nickname: 'Nickname',
@@ -46,8 +46,10 @@ export default {
   },
   methods: {
     clickAvatar(event: PointerEvent) {
-      const selectId:string = event.target.getAttribute('data-id');
-      this.selectAvatarId = parseInt(selectId, 10);
+      const target = event.currentTarget;
+      if (target instanceof HTMLElement && target.dataset.id) {
+        this.selectAvatarId = Number.parseInt(target.dataset.id, 10);
+      }
     },
     clickJoin() {
       const joinInfo = {

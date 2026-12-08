@@ -29,10 +29,12 @@
 </template>
 
 <script lang="ts">
-import { inject } from 'vue';
+import { defineComponent } from 'vue';
+import type { LoginInfo, ReceiveMessage, SendMessage } from '../types';
+import type websocket from '../utils/ws';
 import Chat from './Chat.vue';
 
-export default {
+export default defineComponent({
   inject: ['injectWsRes', 'injectUser', 'mixinWebsocket'],
   components: {
     Chat,
@@ -40,14 +42,14 @@ export default {
   data() {
     return {
       msg: '',
-      transWsRes: [],
-      transUser: {},
+      transWsRes: [] as ReceiveMessage[],
+      transUser: {} as Partial<LoginInfo>,
     };
   },
   watch: {
     injectWsRes: {
-      handler(new_value: Array<receiveMsgData>): void {
-        this.transWsRes = JSON.parse(JSON.stringify(new_value));
+      handler(messages: ReceiveMessage[]): void {
+        this.transWsRes = JSON.parse(JSON.stringify(messages));
 
         this.$nextTick(() => {
           this.focusInput();
@@ -56,8 +58,8 @@ export default {
       deep: true,
     },
     injectUser: {
-      handler(_new_value: loginInfo) {
-        this.transUser = JSON.parse(JSON.stringify(this.injectUser));
+      handler(user: Partial<LoginInfo>) {
+        this.transUser = { ...user };
       },
       deep: true,
     },
@@ -66,12 +68,12 @@ export default {
     focusInput() {
       const container = this.$el.querySelector('.chats-container');
       container.scrollTop = container.scrollHeight;
-      this.$refs.inputText.focus();
+      (this.$refs.inputText as HTMLInputElement | undefined)?.focus();
     },
-    clickSend(_event: KeyboardEvent) {
+    clickSend() {
       if (!this.msg) { return; }
 
-      const sendingMsg:sendingMsg = {
+      const sendingMsg: SendMessage = {
         type: 2,
         msg: this.msg,
         nickname: this.transUser.nickname,
@@ -79,11 +81,12 @@ export default {
         uuid: this.transUser.uuid,
       };
 
-      this.mixinWebsocket.websocketsend(JSON.stringify(sendingMsg));
+      const socket = this.mixinWebsocket as typeof websocket;
+      socket.websocketsend(JSON.stringify(sendingMsg));
       this.msg = '';
     },
   },
-};
+});
 </script>
 
 <style lang="scss" scoped>

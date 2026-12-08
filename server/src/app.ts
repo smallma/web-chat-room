@@ -151,7 +151,7 @@ function main(): void {
   );
 }
 
-main();
+if (typeof require !== 'undefined' && require.main === module) main();
 
 export {
   getDate,

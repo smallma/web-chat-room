@@ -1,38 +1,25 @@
-import { ref, computed } from 'vue';
+import type { ReceiveMessage } from '../types';
 
-interface user {
-  nickname: string;
-}
-interface receiveMsgData {
-  type: number;
-  msgid: number;
-  uuid: string;
-  date: string;
-  msg: string;
-  users: Array<user>;
-  selectAvatarId: number;
-  nickname: string;
-}
 interface receiveMsg {
   data: string;
   [propName: string]: any;
 }
 
-const wsURL:string = process.env.VUE_APP_WS_URL || 'ws://localhost:8001';
+const wsURL:string = import.meta.env.VUE_APP_WS_URL || 'ws://localhost:8001';
 let ws:WebSocket;
 
 function websocketsend(msg:string):void {
   ws.send(msg);
 }
 
-function websockemessage(receiveMsg:receiveMsg, cb:(msg:receiveMsgData) => void):void {
-  const msg:receiveMsgData = JSON.parse(receiveMsg.data);
+function websockemessage(receiveMsg:receiveMsg, cb:(msg:ReceiveMessage) => void):void {
+  const msg:ReceiveMessage = JSON.parse(receiveMsg.data);
   if (typeof cb === 'function') {
     cb(msg);
   }
 }
 
-function initWebsocket(cb:(msg:receiveMsgData)=>void):void {
+function initWebsocket(cb:(msg:ReceiveMessage)=>void):void {
   ws = new WebSocket(wsURL);
 
   ws.onopen = (event: Event): void => {

@@ -5,40 +5,41 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "serve": "vite preview",
-    "test": "jest"
+    "test": "vitest run --coverage"
   },
   "dependencies": {
-    "vue": "^3.2.3",
+    "vue": "^3.5.47",
     "vuex": "^4.0.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.16.0",
-    "@babel/preset-env": "^7.16.4",
-    "@types/jest": "^27.0.2",
-    "@typescript-eslint/eslint-plugin": "^5.8.0",
-    "@typescript-eslint/parser": "^5.8.0",
-    "@vitejs/plugin-vue": "^1.9.4",
-    "@vue/cli-plugin-unit-jest": "^4.5.15",
-    "@vue/compiler-sfc": "^3.2.22",
-    "@vue/eslint-config-typescript": "^9.1.0",
-    "@vue/test-utils": "^2.0.0-rc.17",
-    "@vue/vue3-jest": "^27.0.0-alpha.3",
-    "babel-jest": "^27.3.1",
-    "babel-plugin-rewire": "^1.2.0",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "2.4.11",
     "eslint": "^8.5.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^8.3.0",
     "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-jest": "^25.2.4",
     "eslint-plugin-prettier": "^4.0.0",
     "eslint-plugin-simple-import-sort": "^7.0.0",
     "eslint-plugin-vue": "^8.2.0",
-    "jest": "^27.3.1",
     "path": "^0.12.7",
     "prettier": "^2.4.1",
-    "ts-jest": "^27.0.7",
-    "typescript": "^4.5.2",
-    "vite": "^2.6.14",
-    "vue-tsc": "^0.29.5"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2",
+    "sass": "^1.108.2"
+  },
+  "overrides": {
+    "eslint": {
+      "file-entry-cache": "^8.0.0"
+    },
+    "js-beautify": {
+      "editorconfig": "^4.0.3",
+      "glob": "^15.0.2"
+    }
   }
 }

@@ -17,34 +17,35 @@
 </template>
 
 <script lang="ts">
-import { computed } from 'vue';
+import { computed, defineComponent } from 'vue';
+import type { LoginInfo, ReceiveMessage, SendMessage } from './types';
 import mixinWebsocket from './utils/ws';
 
 import StartPopup from './components/StartPopup.vue';
 import Chatroom from './components/Chatroom.vue';
 
-export default {
+export default defineComponent({
   components: {
     StartPopup,
     Chatroom,
   },
   data() {
     return {
-      injectWsRes: [],
-      injectUser: {},
+      injectWsRes: [] as ReceiveMessage[],
+      injectUser: {} as Partial<LoginInfo>,
       injectStep: 0,
     };
   },
   created() {
-    mixinWebsocket.initWebsocket((msg:receiveMsgData) => {
+    mixinWebsocket.initWebsocket((msg: ReceiveMessage) => {
       this.setWsRes(msg);
     });
   },
   methods: {
-    sendMsg(broadcastMsg:preSendMsg): void {
+    sendMsg(broadcastMsg: SendMessage): void {
       mixinWebsocket.websocketsend(JSON.stringify(broadcastMsg));
     },
-    updateLoginInfo(loginInfo:loginInfo) {
+    updateLoginInfo(loginInfo: LoginInfo) {
       const broadcastMsg = {
         type: 1,
         nickname: loginInfo.nickname,
@@ -56,8 +57,8 @@ export default {
       this.injectStep = 1;
       this.sendMsg(broadcastMsg);
     },
-    setWsRes(receiveMsgData:receiveMsgData) {
-      this.injectWsRes.push(receiveMsgData);
+    setWsRes(message: ReceiveMessage) {
+      this.injectWsRes.push(message);
     },
   },
   provide(): any {
@@ -68,7 +69,7 @@ export default {
       mixinWebsocket,
     };
   },
-};
+});
 </script>
 
 <style lang="scss">

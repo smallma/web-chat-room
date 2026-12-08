@@ -1,10 +1,9 @@
-import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
-const path = require('path')
-
 function _resolve(dir: string) {
-  return path.resolve(__dirname, dir);
+  return fileURLToPath(new URL(dir, import.meta.url));
 }
 
 export default defineConfig({
@@ -18,10 +17,7 @@ export default defineConfig({
       '@store': _resolve('src/store'),
     }
   },
-  define: {
-    'process.env': {
-      VUE_APP_WS_URL: 'ws://localhost:8001'
-    }
-  },
-  plugins: [vue()]
+  envPrefix: ['VITE_', 'VUE_APP_'],
+  plugins: [vue()],
+  test: { globals: true, environment: 'jsdom' }
 })
